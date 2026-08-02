@@ -1,0 +1,1 @@
+import Link from "next/link";export default function Denied(){return <main className="auth"><div className="auth-card center"><h1>Acesso negado</h1><p className="muted">Você não tem permissão para acessar esta página.</p><Link className="btn btn-primary" href="/dashboard">Voltar ao início</Link></div></main>}

@@ -1,0 +1,8 @@
+"use client";
+import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { Brand } from "@/components/brand";
+import { createClient } from "@/lib/supabase/client";
+export default function Login(){const router=useRouter();const [error,setError]=useState("");const [loading,setLoading]=useState(false);async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();setLoading(true);setError("");const fd=new FormData(e.currentTarget);const supabase=createClient();if(!supabase){setError("Configure o Supabase para entrar. No modo demonstração, acesse o dashboard diretamente.");setLoading(false);return}const {error}=await supabase.auth.signInWithPassword({email:String(fd.get("email")),password:String(fd.get("password"))});if(error){setError("E-mail ou senha inválidos.");setLoading(false);return}router.replace("/dashboard");router.refresh()}
+return <main className="auth"><form className="auth-card" onSubmit={submit}><Brand/><h1>Entrar</h1><p className="muted">Acesse a gestão da sua empresa.</p><div className="field"><label>E-mail</label><input name="email" type="email" autoComplete="email" required/></div><div className="field"><label>Senha</label><input name="password" type="password" autoComplete="current-password" required minLength={6}/></div>{error&&<p className="error">{error}</p>}<button className="btn btn-primary" disabled={loading} style={{width:"100%"}}>{loading?"Entrando...":"Entrar"}</button><p className="center"><Link href="/recuperar-senha" className="muted">Esqueci minha senha</Link></p><p className="center"><Link href="/dashboard" className="muted">Ver demonstração</Link></p></form></main>}
